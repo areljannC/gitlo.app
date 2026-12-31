@@ -13,7 +13,64 @@
 						"card": "@:components.atoms.Buttons.ArchiveButton.label tarjeta {name}"
 					}
 				}
+			},
+			"Column": { "placeholder": "Introduce el nombre de la columna..." },
+			"CreateColumn": { "placeholder": "Introduce el nombre de la nueva columna..." },
+			"Card": { "placeholder": "Introduce el nombre de la tarjeta...", "ariaLabel": { "expand": "Expandir tarjeta {name}" } },
+			"CreateCard": { "placeholder": "Añadir una tarjeta..." }
+		},
+		"organisms": {
+			"Home": {
+				"seo": { "title": "gitlo.app" },
+				"title": "Bienvenido a gitlo",
+				"buttons": { "viewBoards": "Ver tableros" }
+			},
+			"Boards": {
+				"seo": { "title": "Tableros" },
+				"title": "Tableros",
+				"noBoards": "No tienes tableros",
+				"buttons": { "createBoard": "Crear un tablero" }
+			},
+			"Board": {
+				"seo": { "title": "Tablero: {boardName}" },
+				"inputs": { "boardName": { "placeholder": "Nombre del tablero" } }
+			},
+			"NotFound": {
+				"seo": { "title": "Pagina no encontrada" }
 			}
+		},
+		"molecules": {
+			"CreateBoardModal": {
+				"title": "Crear un tablero",
+				"name": { "label": "Nombre", "description": "Un titulo breve y claro para este tablero.", "placeholder": "ej. Sprint 3 - Tareas de frontend" },
+				"description": { "label": "Descripcion", "description": "Contexto opcional sobre el proposito de este tablero.", "placeholder": "ej. Contexto opcional sobre para que sirve este tablero." },
+				"tags": { "label": "Etiquetas", "description": "Añade etiquetas para organizar y filtrar tu tablero.", "placeholder": "ej. frontend, urgente, personal" },
+				"columns": { "label": "Columnas", "description": "Configura las columnas iniciales de tu tablero.", "placeholder": "ej. 3" },
+				"buttons": { "createBoard": "Crear tablero" }
+			},
+			"EditBoardModal": {
+				"title": { "editing": "Editar tablero", "overview": "Resumen del tablero" },
+				"name": { "label": "Nombre", "description": "Un titulo breve y claro para este tablero.", "placeholder": "ej. Sprint 3 - Tareas de frontend" },
+				"description": { "label": "Descripcion", "description": "Contexto opcional sobre el proposito de este tablero.", "placeholder": "ej. Contexto opcional sobre para que sirve este tablero." },
+				"tags": { "label": "Etiquetas", "description": "Añade etiquetas para organizar y filtrar tu tablero.", "placeholder": "ej. frontend, urgente, personal" }
+			}
+		}
+	},
+	"schemas": {
+		"board": {
+			"id": { "nonEmpty": "El ID del tablero no puede estar vacio." },
+			"name": { "nonEmpty": "El nombre del tablero no puede estar vacio.", "minLength": "El nombre debe tener al menos 4 caracteres.", "maxLength": "El nombre no puede superar los 32 caracteres." },
+			"description": { "maxLength": "La descripcion no puede superar los 128 caracteres." },
+			"tag": { "minLength": "La etiqueta debe tener al menos 2 caracteres.", "maxLength": "La etiqueta no puede superar los 16 caracteres." },
+			"columns": { "minCount": "El tablero debe tener al menos 1 columna.", "maxCount": "El tablero no puede tener mas de 16 columnas." }
+		},
+		"column": {
+			"id": { "nonEmpty": "El ID de la columna no puede estar vacio." },
+			"name": { "maxLength": "El nombre de la columna no puede superar los 32 caracteres." }
+		},
+		"card": {
+			"id": { "nonEmpty": "El ID de la tarjeta no puede estar vacio." },
+			"name": { "maxLength": "El nombre de la tarjeta no puede superar los 64 caracteres." }
 		}
 	}
 }

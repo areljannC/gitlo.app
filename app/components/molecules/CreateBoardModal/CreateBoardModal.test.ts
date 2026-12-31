@@ -1,8 +1,10 @@
 import { vi, describe, beforeEach, it, expect } from 'vitest';
-import { mountSuspended } from '@nuxt/test-utils/runtime';
+import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime';
 import { DOMWrapper } from '@vue/test-utils';
 import { Tag } from '#components';
 import CreateBoardModal from './CreateBoardModal.vue';
+
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
 
 describe('CreateBoardModal', () => {
 	beforeEach(() => {

@@ -101,7 +101,7 @@ const handleSubmitCardChanges = () => {
 		</template>
 		<template #footer>
 			<div class="w-full flex justify-between items-center gap-2">
-				<ArchiveButton v-if="!expandedCard?.archived && !isEditing" @archive="handleArchiveCard" />
+				<ArchiveButton v-if="!expandedCard?.archived && !isEditing" type="card" :name="expandedCard.name" @archive="handleArchiveCard" />
 				<UnarchiveButton v-else-if="expandedCard?.archived && !isEditing" @unarchive="handleUnarchiveCard" />
 				<div v-if="!expandedCard?.archived" class="flex gap-2 ml-auto">
 					<CancelButton v-if="isEditing" @cancel="handleCancelCardChanges" />

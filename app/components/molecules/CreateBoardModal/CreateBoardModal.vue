@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { reactive } from 'vue';
 import * as v from 'valibot';
+import { useI18n } from '#imports';
+import { prefixer } from '~/shared/utils';
 import * as boardSchema from '~/schemas/boardSchema';
 import type { FormSubmitEvent } from '@nuxt/ui';
 
@@ -13,12 +15,15 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'create']);
 
+const pf = prefixer('components.molecules.CreateBoardModal.');
+const { t } = useI18n();
+
 const form = useTemplateRef('form');
 const formSchema = v.object({
-	name: boardSchema.getNameValidator(),
-	description: boardSchema.getDescriptionValidator(),
-	tag: boardSchema.getTagValidator(),
-	columns: boardSchema.getColumnsValidator()
+	name: boardSchema.getNameValidator(t),
+	description: boardSchema.getDescriptionValidator(t),
+	tag: boardSchema.getTagValidator(t),
+	columns: boardSchema.getColumnsValidator(t)
 });
 const formState = reactive({
 	name: '',
@@ -70,42 +75,42 @@ const handleSubmit = (event: FormSubmitEvent<v.InferOutput<typeof formSchema>>) 
 </script>
 
 <template>
-	<UModal v-model:open="props.open" :dismissible="false" :close="false">
+	<UModal :open="props.open" :dismissible="false" :close="false">
 		<template #header>
 			<div class="w-full flex justify-center">
-				<h2 class="font-bold text-xl">Create a board</h2>
+				<h2 class="font-bold text-xl">{{ t(pf('title')) }}</h2>
 			</div>
 		</template>
 		<template #body>
 			<UForm ref="form" :schema="formSchema" :state="formState" class="w-full h-fit flex flex-col gap-4"
 				@submit="handleSubmit">
-				<UFormField name="name" label="Name" description="A short, clear title for this board." size="lg">
-					<UInput v-model="formState.name" type="text" placeholder="e.g. Sprint 3 - Frontend Tasks"
+				<UFormField name="name" :label="t(pf('name.label'))" :description="t(pf('name.description'))" size="lg">
+					<UInput v-model="formState.name" type="text" :placeholder="t(pf('name.placeholder'))"
 						class="w-full" />
 				</UFormField>
-				<UFormField name="description" label="Description"
-					description="Optional context about this board's purpose." size="lg">
+				<UFormField name="description" :label="t(pf('description.label'))"
+					:description="t(pf('description.description'))" size="lg">
 					<UInput v-model="formState.description" type="text"
-						placeholder="e.g. Optional context about what this board is for." class="w-full" />
+						:placeholder="t(pf('description.placeholder'))" class="w-full" />
 				</UFormField>
-				<UFormField name="tag" label="Tags" description="Add tags to help organize and filter your board."
+				<UFormField name="tag" :label="t(pf('tags.label'))" :description="t(pf('tags.description'))"
 					size="lg">
-					<UInput v-model="formState.tag" type="text" placeholder="e.g. frontend, urgent, personal"
+					<UInput v-model="formState.tag" type="text" :placeholder="t(pf('tags.placeholder'))"
 						@keydown.enter.prevent="handleCreateBoardTag" class="w-full" />
 				</UFormField>
 				<div v-if="formState.tags.size > 0" class="flex flex-wrap gap-1">
 					<Tag v-for="tag in formState.tags" :key="tag" :label="tag" deleteable
 						@delete="handleDeleteBoardTag(tag)" />
 				</div>
-				<UFormField name="columns" label="Columns" description="Set up the starting columns for your board."
+				<UFormField name="columns" :label="t(pf('columns.label'))" :description="t(pf('columns.description'))"
 					size="lg">
-					<UInput v-model="formState.columns" type="number" placeholder="e.g. 3" class="w-full" />
+					<UInput v-model="formState.columns" type="number" :placeholder="t(pf('columns.placeholder'))" class="w-full" />
 				</UFormField>
 			</UForm>
 		</template>
 		<template #footer>
 			<CancelButton @cancel="handleCloseCreateBoardModal" />
-			<UButton label="Create board" color="primary" @click="handleSubmitCreateBoard" />
+			<UButton :label="t(pf('buttons.createBoard'))" color="primary" @click="handleSubmitCreateBoard" />
 		</template>
 	</UModal>
 </template>

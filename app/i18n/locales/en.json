@@ -13,7 +13,64 @@
 						"card": "@:components.atoms.Buttons.ArchiveButton.label card {name}"
 					}
 				}
+			},
+			"Column": { "placeholder": "Enter column name..." },
+			"CreateColumn": { "placeholder": "Enter new column name..." },
+			"Card": { "placeholder": "Enter card name...", "ariaLabel": { "expand": "Expand card {name}" } },
+			"CreateCard": { "placeholder": "Add a card..." }
+		},
+		"organisms": {
+			"Home": {
+				"seo": { "title": "gitlo.app" },
+				"title": "Welcome to gitlo",
+				"buttons": { "viewBoards": "View boards" }
+			},
+			"Boards": {
+				"seo": { "title": "Boards" },
+				"title": "Boards",
+				"noBoards": "You have no boards",
+				"buttons": { "createBoard": "Create a board" }
+			},
+			"Board": {
+				"seo": { "title": "Board: {boardName}" },
+				"inputs": { "boardName": { "placeholder": "Board name" } }
+			},
+			"NotFound": {
+				"seo": { "title": "Page not found" }
 			}
+		},
+		"molecules": {
+			"CreateBoardModal": {
+				"title": "Create a board",
+				"name": { "label": "Name", "description": "A short, clear title for this board.", "placeholder": "e.g. Sprint 3 - Frontend Tasks" },
+				"description": { "label": "Description", "description": "Optional context about this board's purpose.", "placeholder": "e.g. Optional context about what this board is for." },
+				"tags": { "label": "Tags", "description": "Add tags to help organize and filter your board.", "placeholder": "e.g. frontend, urgent, personal" },
+				"columns": { "label": "Columns", "description": "Set up the starting columns for your board.", "placeholder": "e.g. 3" },
+				"buttons": { "createBoard": "Create board" }
+			},
+			"EditBoardModal": {
+				"title": { "editing": "Editing Board", "overview": "Board Overview" },
+				"name": { "label": "Name", "description": "A short, clear title for this board.", "placeholder": "e.g. Sprint 3 - Frontend Tasks" },
+				"description": { "label": "Description", "description": "Optional context about this board's purpose.", "placeholder": "e.g. Optional context about what this board is for." },
+				"tags": { "label": "Tags", "description": "Add tags to help organize and filter your board.", "placeholder": "e.g. frontend, urgent, personal" }
+			}
+		}
+	},
+	"schemas": {
+		"board": {
+			"id": { "nonEmpty": "Board ID cannot be empty." },
+			"name": { "nonEmpty": "Board name cannot be empty.", "minLength": "Board name must be at least 4 characters.", "maxLength": "Board name cannot exceed 32 characters." },
+			"description": { "maxLength": "Description cannot exceed 128 characters." },
+			"tag": { "minLength": "Tag must be at least 2 characters.", "maxLength": "Tag cannot exceed 16 characters." },
+			"columns": { "minCount": "A board must have at least 1 column.", "maxCount": "A board cannot have more than 16 columns." }
+		},
+		"column": {
+			"id": { "nonEmpty": "Column ID cannot be empty." },
+			"name": { "maxLength": "Column name cannot exceed 32 characters." }
+		},
+		"card": {
+			"id": { "nonEmpty": "Card ID cannot be empty." },
+			"name": { "maxLength": "Card name cannot exceed 64 characters." }
 		}
 	}
 }

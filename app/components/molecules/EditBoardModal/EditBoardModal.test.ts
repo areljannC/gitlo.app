@@ -22,6 +22,7 @@ vi.mock('~/shared/utils', async () => {
 const { navigateToSpy } = vi.hoisted(() => ({
 	navigateToSpy: vi.fn()
 }));
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
 mockNuxtImport('navigateTo', () => navigateToSpy);
 
 let pinia: any;

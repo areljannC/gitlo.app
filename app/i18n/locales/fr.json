@@ -6,7 +6,7 @@
 		"atoms": {
 			"Buttons": {
 				"ArchiveButton": {
-					"label": "Archiver",
+				"label": "Archiver",
 					"ariaLabel": {
 						"board": "@:components.atoms.Buttons.ArchiveButton.label le tableau {name}",
 						"column": "@:components.atoms.Buttons.ArchiveButton.label la colonne {name}",
@@ -14,6 +14,59 @@
 					}
 				}
 			}
+		},
+		"organisms": {
+			"Home": {
+				"seo": { "title": "gitlo.app" },
+				"title": "Bienvenue sur gitlo",
+				"buttons": { "viewBoards": "Voir les tableaux" }
+			},
+			"Boards": {
+				"seo": { "title": "Tableaux" },
+				"title": "Tableaux",
+				"noBoards": "Vous n'avez aucun tableau",
+				"buttons": { "createBoard": "Créer un tableau" }
+			},
+			"Board": {
+				"seo": { "title": "Tableau : {boardName}" },
+				"inputs": { "boardName": { "placeholder": "Nom du tableau" } }
+			},
+			"NotFound": {
+				"seo": { "title": "Page introuvable" }
+			}
+		},
+		"molecules": {
+			"CreateBoardModal": {
+				"title": "Créer un tableau",
+				"name": { "label": "Nom", "description": "Un titre court et clair pour ce tableau.", "placeholder": "ex. Sprint 3 - Taches frontend" },
+				"description": { "label": "Description", "description": "Contexte facultatif sur l'objectif de ce tableau.", "placeholder": "ex. Contexte facultatif sur l'utilisation de ce tableau." },
+				"tags": { "label": "Étiquettes", "description": "Ajoutez des étiquettes pour organiser et filtrer votre tableau.", "placeholder": "ex. frontend, urgent, personnel" },
+				"columns": { "label": "Colonnes", "description": "Configurez les colonnes initiales de votre tableau.", "placeholder": "ex. 3" },
+				"buttons": { "createBoard": "Créer le tableau" }
+			},
+			"EditBoardModal": {
+				"title": { "editing": "Modifier le tableau", "overview": "Aperçu du tableau" },
+				"name": { "label": "Nom", "description": "Un titre court et clair pour ce tableau.", "placeholder": "ex. Sprint 3 - Taches frontend" },
+				"description": { "label": "Description", "description": "Contexte facultatif sur l'objectif de ce tableau.", "placeholder": "ex. Contexte facultatif sur l'utilisation de ce tableau." },
+				"tags": { "label": "Étiquettes", "description": "Ajoutez des étiquettes pour organiser et filtrer votre tableau.", "placeholder": "ex. frontend, urgent, personnel" }
+			}
+		}
+	},
+	"schemas": {
+		"board": {
+			"id": { "nonEmpty": "L'identifiant du tableau ne peut pas être vide." },
+			"name": { "nonEmpty": "Le nom du tableau ne peut pas être vide.", "minLength": "Le nom doit contenir au moins 4 caractères.", "maxLength": "Le nom ne peut pas dépasser 32 caractères." },
+			"description": { "maxLength": "La description ne peut pas dépasser 128 caractères." },
+			"tag": { "minLength": "L'étiquette doit contenir au moins 2 caractères.", "maxLength": "L'étiquette ne peut pas dépasser 16 caractères." },
+			"columns": { "minCount": "Le tableau doit contenir au moins 1 colonne.", "maxCount": "Le tableau ne peut pas contenir plus de 16 colonnes." }
+		},
+		"column": {
+			"id": { "nonEmpty": "L'identifiant de la colonne ne peut pas être vide." },
+			"name": { "maxLength": "Le nom de la colonne ne peut pas dépasser 32 caractères." }
+		},
+		"card": {
+			"id": { "nonEmpty": "L'identifiant de la carte ne peut pas être vide." },
+			"name": { "maxLength": "Le nom de la carte ne peut pas dépasser 64 caractères." }
 		}
 	}
 }
