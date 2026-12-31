@@ -15,6 +15,10 @@ const handleLoadBoard = (): void => {
 	fileInputRef.value?.click();
 };
 
+const handleCancelFileSelection = (): void => {
+	isLoadingBoard.value = false;
+};
+
 const handleSelectDirectory = async (event: Event): Promise<void> => {
 	const files = (event.target as HTMLInputElement).files;
 	if (!files || files.length === 0) {
@@ -42,5 +46,6 @@ const buttonClass = 'text-lg';
 	<UButton :label="t(pf('label'))" :loading="isLoadingBoard" trailing :color="isLoadingBoard ? 'neutral' : 'primary'"
 		size="md" :class="[buttonClass]" trailing-icon="heroicons:document-arrow-up-solid" @click="handleLoadBoard"
 		:disabled="isLoadingBoard" />
-	<input ref="fileInputRef" type="file" accept=".json" style="display: none" @change="handleSelectDirectory" />
+	<input ref="fileInputRef" type="file" accept=".json" style="display: none"
+		@change="handleSelectDirectory" @cancel="handleCancelFileSelection" />
 </template>

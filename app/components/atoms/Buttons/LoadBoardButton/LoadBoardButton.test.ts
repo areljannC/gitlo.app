@@ -102,6 +102,18 @@ describe('LoadBoardButton', () => {
 		expect(button.props('loading')).toBe(false);
 	});
 
+	it('should set isLoadingBoard to false when file selection is cancelled', async () => {
+		const wrapper = await mountSuspended(LoadBoardButton, { global: { plugins: [pinia] } });
+		const input = wrapper.find('input[type="file"]');
+		const button = wrapper.findComponent(UButton);
+		await button.find('button').trigger('click');
+		await wrapper.vm.$nextTick();
+		expect(button.props('loading')).toBe(true);
+		await input.trigger('cancel');
+		await wrapper.vm.$nextTick();
+		expect(button.props('loading')).toBe(false);
+	});
+
 	it('should set isLoadingBoard to false and return if files is null', async () => {
 		const wrapper = await mountSuspended(LoadBoardButton, { global: { plugins: [pinia] } });
 		const input = wrapper.find('input[type="file"]');
