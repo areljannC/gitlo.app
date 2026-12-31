@@ -25,10 +25,10 @@ const hoverEffectClass = 'hover:shadow-md hover:-translate-y-0.25 transition-tra
 	<div ref="target" class="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 flex flex-col gap-4 justify-end items-end">
 		<UButton v-if="!isOpen" color="secondary" size="xl" :class="[buttonClass, hoverEffectClass]"
 			trailing-icon="heroicons:squares-plus" @click="handleOpenMenu" />
-		<div v-if="isOpen" class="w-[calc(100vw-2rem)] max-w-80 flex flex-col gap-4 items-end">
-			<ToggleThemeButton />
-			<div class="w-full flex flex-col gap-4 [&>button]:w-full [&>button]:h-14 [&>div]:w-full">
-				<slot :class="[hoverEffectClass]" />
+		<div v-if="isOpen" class="w-[calc(100vw-2rem)] max-w-80 flex flex-col gap-4 items-stretch">
+			<ToggleThemeButton class="w-full h-14" />
+			<div class="w-full flex flex-col gap-4 [&>*]:w-full [&>*]:min-h-14 [&>button]:h-14">
+				<slot />
 			</div>
 		</div>
 		<UButton v-if="isOpen" color="secondary" size="xl" :class="[buttonClass, hoverEffectClass]"
