@@ -6,8 +6,10 @@ const { navigateToSpy } = vi.hoisted(() => ({
 	navigateToSpy: vi.fn()
 }));
 
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n); // https://www.answeroverflow.com/m/1309618469200855162
+
 describe('HomePage', () => {
-	it('calls `navigateTo` when clicking `View Boards` button', async () => {
+	it('should go to `/boards` page when clicking the view boards button', async () => {
 		mockNuxtImport('navigateTo', () => navigateToSpy);
 		const wrapper = await mountSuspended(HomePage);
 		const viewBoardsButton = wrapper.get('button');

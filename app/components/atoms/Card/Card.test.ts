@@ -1,10 +1,12 @@
 import { vi, describe, beforeEach, it, expect } from 'vitest';
 import { setActivePinia, createPinia } from 'pinia';
-import { mountSuspended } from '@nuxt/test-utils/runtime';
+import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime';
 import { useBoardsStore, useColumnsStore, useCardsStore } from '~/stores';
 import { generateHash, getTimestamp } from '~/shared/utils';
 import { MOCK_HASH, MOCK_TIMESTAMP, MOCK_BOARD, MOCK_COLUMN, MOCK_CARD } from '~/constants';
 import Card from './Card.vue';
+
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
 
 vi.mock('~/shared/utils', async () => {
 	const actual = await vi.importActual<typeof import('~/shared/utils')>('~/shared/utils');
@@ -20,6 +22,7 @@ let pinia: any;
 describe('Card', () => {
 	beforeEach(() => {
 		vi.resetAllMocks();
+		localStorage.clear();
 
 		pinia = createPinia();
 		setActivePinia(pinia);
@@ -181,6 +184,18 @@ describe('Card', () => {
 
 		expect(cardNameInput.element.value).toBe('Updated Card Name');
 		expect(cardsStore.getCardById(MOCK_HASH[4])?.name).toBe('Updated Card Name');
+	});
+
+	it('should expand the card when the expand button is clicked', async () => {
+		const cardsStore = useCardsStore();
+		const expandSpy = vi.spyOn(cardsStore, 'expandCard');
+		const wrapper = await mountSuspended(Card, {
+			global: { plugins: [pinia] },
+			props: { cardId: MOCK_HASH[4] }
+		});
+
+		await wrapper.find('button').trigger('click');
+		expect(expandSpy).toHaveBeenCalledWith(MOCK_HASH[4]);
 	});
 
 	it('should log an error if updating the card name fails', async () => {

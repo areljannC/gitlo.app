@@ -6,6 +6,7 @@ import { useDataStore } from '~/stores';
 import { MOCK_HASH } from '~/constants';
 import SaveBoardButton from './SaveBoardButton.vue';
 
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
 mockNuxtImport('useColorMode', () => {
 	const colorMode = ref('light');
 	return () => colorMode;
@@ -29,6 +30,16 @@ describe('SaveBoardButton', () => {
 		expect(wrapper.text()).toContain('Save board');
 	});
 
+	it('should render both save actions', async () => {
+		const wrapper = await mountSuspended(SaveBoardButton, {
+			props: { boardId: BOARD_ID, boardName: 'Sprint Board' },
+			global: { plugins: [pinia] }
+		});
+		expect(wrapper.text()).toContain('Save board');
+		expect(wrapper.text()).toContain('Save board as...');
+		expect(wrapper.find('.w-fit.flex.flex-col').exists()).toBe(true);
+	});
+
 	it('should call dataStore.saveBoard with boardId when clicked', async () => {
 		const wrapper = await mountSuspended(SaveBoardButton, {
 			props: { boardId: BOARD_ID },
@@ -40,6 +51,37 @@ describe('SaveBoardButton', () => {
 		await button.find('button').trigger('click');
 		await wrapper.vm.$nextTick();
 		expect(saveBoardSpy).toHaveBeenCalledWith(BOARD_ID);
+	});
+
+	it('should prompt for a filename and call saveBoard with it', async () => {
+		const wrapper = await mountSuspended(SaveBoardButton, {
+			props: { boardId: BOARD_ID, boardName: 'Sprint Board' },
+			global: { plugins: [pinia] }
+		});
+		const dataStore = useDataStore();
+		const saveBoardSpy = vi.spyOn(dataStore, 'saveBoard').mockResolvedValue();
+		const promptSpy = vi.spyOn(window, 'prompt').mockReturnValue('Sprint Board Final.json');
+		const buttons = wrapper.findAllComponents(UButton);
+		await buttons[1].find('button').trigger('click');
+		await wrapper.vm.$nextTick();
+		expect(promptSpy).toHaveBeenCalledWith('Enter a filename for this board', 'Sprint Board');
+		expect(saveBoardSpy).toHaveBeenCalledWith(BOARD_ID, 'Sprint Board Final.json');
+		promptSpy.mockRestore();
+	});
+
+	it('should not save when Save board as... is cancelled', async () => {
+		const wrapper = await mountSuspended(SaveBoardButton, {
+			props: { boardId: BOARD_ID, boardName: 'Sprint Board' },
+			global: { plugins: [pinia] }
+		});
+		const dataStore = useDataStore();
+		const saveBoardSpy = vi.spyOn(dataStore, 'saveBoard').mockResolvedValue();
+		const promptSpy = vi.spyOn(window, 'prompt').mockReturnValue(null);
+		const buttons = wrapper.findAllComponents(UButton);
+		await buttons[1].find('button').trigger('click');
+		await wrapper.vm.$nextTick();
+		expect(saveBoardSpy).not.toHaveBeenCalled();
+		promptSpy.mockRestore();
 	});
 
 	it('should set isSavingBoard true while saving and false after', async () => {

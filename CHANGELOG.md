@@ -4,6 +4,48 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v0.3.0] - 2026-12-31
+### Added
+- Added a “Save board as...” action beneath the existing Save board button.
+- Added custom board export filenames with automatic `.json` suffixing and filename sanitization.
+- Added localized Save board and Save board as labels in English, French, and Spanish.
+
+### Changed
+- Refined the board action menu with intrinsic, right-aligned control widths and consistent sizing.
+- Optimized action-menu button ordering for theme, archive visibility, board editing, and saving.
+- Updated Save board as to use the same primary button color as Save board.
+- Updated the action menu to support responsive spacing on mobile and desktop.
+
+### Fixed
+- Reset Load board loading state when the native file picker is cancelled.
+- Fixed Firefox blob download handling and custom download filenames.
+- Fixed action-menu button sizing and left/right alignment issues.
+- Fixed action-menu layout on different viewport widths.
+
+### Removed
+- Removed cross-tab synchronization work from the release due to unresolved multi-tab conflict and deletion edge cases.
+
+## [v0.2.2] - 2026-12-30
+### Added
+- Added English, Spanish, and French localization for pages, board/card/column workflows, validation messages, and reusable UI controls.
+- Added persistent light/dark theme preferences using Nuxt Color Mode.
+- Added the `@iconify-json/heroicons` icon package for local Heroicons support.
+
+### Changed
+- Localized reusable buttons, board previews, modals, card and column inputs, and page titles throughout the application.
+- Updated localized locale JSON files and added i18n-aware unit test mocks.
+- Updated compatible project dependencies, including Vue, Vue Router, Tailwind CSS, PostCSS, Pinia persisted state, Valibot, and development tooling.
+- Updated the theme toggle to persist both the selected preference and resolved color value.
+
+### Fixed
+- Fixed missing translation keys in board, card, column, and page components.
+- Fixed missing i18n translators in schema and modal test setups.
+- Fixed null-safe archive button props in board and expanded card workflows.
+- Updated stale schema test expectations to use localized validator messages.
+
+### Removed
+- Removed Docker and Docker Compose development configuration and related container scripts.
+
 ## [v0.2.0] - 2025-09-11
 ### Release
 - Merged changes from [v0.1.2] to [v0.1.6].

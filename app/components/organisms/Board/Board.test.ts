@@ -10,6 +10,7 @@ import Board from './Board.vue';
 
 // Mock `navigateTo` and `useRoute`
 const { navigateToSpy } = vi.hoisted(() => ({ navigateToSpy: vi.fn() }));
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
 mockNuxtImport('navigateTo', () => navigateToSpy);
 mockNuxtImport('useRoute', () => () => ({ params: { id: MOCK_HASH[1] } }));
 mockNuxtImport('useColorMode', () => {

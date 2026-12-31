@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, reactive, useTemplateRef, ref, watch } from 'vue';
 import * as v from 'valibot';
+import { useI18n } from '#imports';
+import { prefixer } from '~/shared/utils';
 import { useColumnsStore } from '~/stores';
 import * as columnSchema from '~/schemas/columnSchema';
 import type { FormSubmitEvent } from '@nuxt/ui';
@@ -12,10 +14,12 @@ const props = defineProps({
 	},
 });
 
+const pf = prefixer('components.atoms.Column.');
+const { t } = useI18n();
 const columnsStore = useColumnsStore();
 const column = computed(() => columnsStore.getColumnById(props.columnId));
 const columnForm = useTemplateRef<HTMLFormElement>('columnForm');
-const columnFormSchema = v.object({ name: columnSchema.getNameValidator() });
+const columnFormSchema = v.object({ name: columnSchema.getNameValidator(t) });
 const columnFormState = reactive({ name: column.value?.name });
 const isEditingColumnName = ref(false);
 
@@ -65,7 +69,7 @@ const darkThemeClass = 'dark:bg-gray-800';
 			<UForm ref="columnForm" :schema="columnFormSchema" :state="columnFormState"
 				@submit="handleSubmitColumnNameChange">
 				<UFormField name="name" size="lg">
-					<UInput v-model="columnFormState.name" type="text" placeholder="Enter column name..."
+					<UInput v-model="columnFormState.name" type="text" :placeholder="t(pf('placeholder'))"
 						color="secondary" :highlight="isEditingColumnName" class='w-full font-bold' size="lg"
 						:variant="isEditingColumnName ? 'soft' : 'ghost'" @focus="handleStartEditingColumnName"
 						@blur="handleStopEditingColumnName" @keydown.enter.prevent="handleStopEditingColumnName" />
@@ -78,7 +82,7 @@ const darkThemeClass = 'dark:bg-gray-800';
 		</div>
 		<Cards :columnId="column.id" :cardIds="column.cardIds" />
 		<div class="w-full flex justify-between items-center gap-2">
-			<ArchiveButton v-if="!column.archived" @archive="handleArchiveColumn" />
+			<ArchiveButton v-if="!column.archived" type="column" :name="column.name" @archive="handleArchiveColumn" />
 			<UnarchiveButton v-else @unarchive="handleUnarchiveColumn" />
 			<DeleteButton v-if="column.archived" @delete="handleDeleteColumn" />
 		</div>

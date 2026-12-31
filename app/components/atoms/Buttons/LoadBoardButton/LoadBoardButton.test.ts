@@ -7,6 +7,8 @@ import { getTimestamp } from '~/shared/utils';
 import { MOCK_TIMESTAMP, MOCK_BOARD } from '~/constants';
 import LoadBoardButton from './LoadBoardButton.vue';
 
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
+
 vi.mock('~/shared/utils', async () => {
 	const actual = await vi.importActual<typeof import('~/shared/utils')>('~/shared/utils');
 	return {
@@ -96,6 +98,18 @@ describe('LoadBoardButton', () => {
 		await button.find('button').trigger('click');
 		await wrapper.vm.$nextTick();
 		await input.trigger('change');
+		await wrapper.vm.$nextTick();
+		expect(button.props('loading')).toBe(false);
+	});
+
+	it('should set isLoadingBoard to false when file selection is cancelled', async () => {
+		const wrapper = await mountSuspended(LoadBoardButton, { global: { plugins: [pinia] } });
+		const input = wrapper.find('input[type="file"]');
+		const button = wrapper.findComponent(UButton);
+		await button.find('button').trigger('click');
+		await wrapper.vm.$nextTick();
+		expect(button.props('loading')).toBe(true);
+		await input.trigger('cancel');
 		await wrapper.vm.$nextTick();
 		expect(button.props('loading')).toBe(false);
 	});

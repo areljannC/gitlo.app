@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { mountSuspended } from '@nuxt/test-utils/runtime';
+import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime';
 import { ToggleThemeButton } from '#components';
 import ActionMenu from './ActionMenu.vue';
+
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
 
 describe('ActionMenu', () => {
 	it('should render a button', async () => {

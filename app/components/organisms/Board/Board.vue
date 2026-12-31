@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, reactive, ref, useTemplateRef, watch } from 'vue';
 import * as v from 'valibot';
-import { useHead, navigateTo } from '#app';
+import { useI18n, useHead, navigateTo } from '#imports';
+import { prefixer } from '~/shared/utils';
 import { useBoardsStore } from '~/stores';
 import * as boardSchema from '~/schemas/boardSchema';
 import type { FormSubmitEvent } from '@nuxt/ui';
@@ -14,14 +15,17 @@ if (!boardsStore.isValidBoardId(route.params.id as string)) {
 	navigateTo('/boards');
 }
 
+const pf = prefixer('components.organisms.Board.');
+const { t } = useI18n();
+
 const isEditBoardModalOpen = ref(false);
 const isEditingBoardName = ref(false);
 const board = computed(() => boardsStore.getBoardById(boardId)!);
 const boardForm = useTemplateRef<HTMLFormElement>('boardForm');
-const boardFormSchema = v.object({ name: boardSchema.getNameValidator() });
+const boardFormSchema = v.object({ name: boardSchema.getNameValidator(t) });
 const boardFormState = reactive({ name: board.value.name });
 
-useHead({ title: computed(() => `${board.value.name} · gitlo.app`) });
+useHead({ title: computed(() => t(pf('seo.title'), { boardName: board.value.name })) });
 
 watch(board, updatedBoard => {
 	boardFormState.name = updatedBoard.name;
@@ -56,8 +60,9 @@ const handleCloseEditBoardModal = () => {
 			<UForm ref="boardForm" :schema="boardFormSchema" :state="boardFormState"
 				@submit="handleSubmitBoardNameChanges">
 				<UFormField name="name" size="lg" :ui="{ error: 'text-center' }">
-					<UInput v-model="boardFormState.name" type="text" placeholder="Enter board name..."
-						color="secondary" :highlight="isEditingBoardName" class='w-full font-bold' size="xl"
+					<UInput v-model="boardFormState.name" type="text"
+						:placeholder="t(pf('inputs.boardName.placeholder'))" color="secondary"
+						:highlight="isEditingBoardName" class='w-full font-bold' size="xl"
 						:variant="isEditingBoardName ? 'soft' : 'ghost'" :ui="{ base: 'text-2xl text-center' }"
 						@focus="handleStartEditingBoardName" @blur="handleStopEditingBoardName"
 						@keydown.enter.prevent="handleStopEditingBoardName" />
@@ -72,7 +77,7 @@ const handleCloseEditBoardModal = () => {
 		<ToggleArchivedColumnsButton />
 		<ToggleArchivedCardsButton />
 		<EditBoardButton @edit="handleOpenEditBoardModal" />
-		<SaveBoardButton :boardId="boardId" />
+		<SaveBoardButton :boardId="boardId" :boardName="board.name" />
 	</ActionMenu>
 
 	<!-- modals -->

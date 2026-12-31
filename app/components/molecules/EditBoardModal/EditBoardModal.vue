@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, reactive, watch } from 'vue';
 import * as v from 'valibot';
-import { navigateTo } from '#app';
+import { navigateTo, useI18n } from '#imports';
+import { prefixer } from '~/shared/utils';
 import { useBoardsStore } from '~/stores';
 import * as boardSchema from '~/schemas/boardSchema';
 import type { FormSubmitEvent } from '@nuxt/ui';
@@ -19,15 +20,17 @@ const props = defineProps({
 
 const emit = defineEmits(['close']);
 
+const pf = prefixer('components.molecules.EditBoardModal.');
+const { t } = useI18n();
 const boardsStore = useBoardsStore();
 const board = computed(() => boardsStore.getBoardById(props.boardId));
 
 const isEditing = ref(false);
 const form = useTemplateRef('form');
 const formSchema = v.object({
-	name: boardSchema.getNameValidator(),
-	description: boardSchema.getDescriptionValidator(),
-	tag: boardSchema.getTagValidator(),
+	name: boardSchema.getNameValidator(t),
+	description: boardSchema.getDescriptionValidator(t),
+	tag: boardSchema.getTagValidator(t),
 });
 const formState = reactive({
 	name: board.value?.name,
@@ -123,27 +126,27 @@ const handleSubmitBoardChanges = (event: FormSubmitEvent<v.InferOutput<typeof fo
 	<UModal :open="props.open" :dismissable="false" :close="false">
 		<template #header>
 			<div class="w-full flex justify-center">
-				<h2 class="font-bold text-xl">{{ isEditing ? 'Editing Board' : 'Board Overview' }}</h2>
+				<h2 class="font-bold text-xl">{{ t(pf(isEditing ? 'title.editing' : 'title.overview')) }}</h2>
 			</div>
 		</template>
 		<template #body>
 			<UForm ref="form" :schema="formSchema" :state="formState" class="w-full h-fit flex flex-col gap-4"
 				@submit="handleSubmitBoardChanges">
-				<UFormField name="name" label="Name"
-					:description="isEditing ? 'A short, clear title for this board.' : ''" size="lg">
-					<UInput v-model="formState.name" type="text" placeholder="e.g. Sprint 3 - Frontend Tasks"
+				<UFormField name="name" :label="t(pf('name.label'))"
+					:description="isEditing ? t(pf('name.description')) : ''" size="lg">
+					<UInput v-model="formState.name" type="text" :placeholder="t(pf('name.placeholder'))"
 						class="w-full" :variant="isEditing ? 'soft' : 'ghost'" :readonly="!isEditing" />
 				</UFormField>
-				<UFormField name="description" label="Description"
-					:description="isEditing ? 'Optional context about this board\'s purpose.' : ''" size="lg">
+				<UFormField name="description" :label="t(pf('description.label'))"
+					:description="isEditing ? t(pf('description.description')) : ''" size="lg">
 					<UInput v-model="formState.description" type="text"
-						placeholder="e.g. Optional context about what this board is for." class="w-full"
+						:placeholder="t(pf('description.placeholder'))" class="w-full"
 						:variant="isEditing ? 'soft' : 'ghost'" :readonly="!isEditing" />
 				</UFormField>
-				<UFormField name="tag" label="Tags"
-					:description="isEditing ? 'Add tags to help organize and filter your board.' : ''" size="lg">
+				<UFormField name="tag" :label="t(pf('tags.label'))"
+					:description="isEditing ? t(pf('tags.description')) : ''" size="lg">
 					<UInput v-if="isEditing" v-model="formState.tag" type="text"
-						placeholder="e.g. frontend, urgent, personal" @keydown.enter.prevent="handleCreateBoardTag"
+						:placeholder="t(pf('tags.placeholder'))" @keydown.enter.prevent="handleCreateBoardTag"
 						class="w-full" />
 				</UFormField>
 				<div v-if="formState.tags.size > 0" class="flex flex-wrap gap-1">
@@ -154,7 +157,7 @@ const handleSubmitBoardChanges = (event: FormSubmitEvent<v.InferOutput<typeof fo
 		</template>
 		<template #footer>
 			<div class="w-full flex justify-between items-center gap-2">
-				<ArchiveButton v-if="!board?.archived && !isEditing" @archive="handleArchiveBoard" />
+				<ArchiveButton v-if="!board?.archived && !isEditing" type="board" :name="board?.name ?? ''" @archive="handleArchiveBoard" />
 				<UnarchiveButton v-else-if="board?.archived && !isEditing" @unarchive="handleUnarchiveBoard" />
 				<div v-if="!board?.archived" class="flex gap-2 ml-auto">
 					<CancelButton v-if="isEditing" @cancel="handleCancelBoardChanges" />

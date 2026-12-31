@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from '#imports';
+import { prefixer } from '~/shared/utils';
+
+const pf = prefixer('components.atoms.Buttons.CreateBoardButton.');
+const { t } = useI18n();
 const emit = defineEmits(['create']);
 
 const handleCreate = () => {
@@ -10,6 +15,6 @@ const hoverEffectClass = 'hover:shadow-md hover:-translate-y-0.25 transition-tra
 </script>
 
 <template>
-	<UButton label="Create a board" color="secondary" size="md" :class="[buttonClass, hoverEffectClass]"
+	<UButton :label="t(pf('label'))" color="secondary" size="md" :class="[buttonClass, hoverEffectClass]"
 		trailing-icon="heroicons:plus-solid" @click="handleCreate" />
 </template>

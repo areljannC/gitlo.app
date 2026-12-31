@@ -17,7 +17,7 @@ export const useDataStore = defineStore('data', {
 		recordChange(): void {
 			this.changes++;
 		},
-		async saveBoard(boardId: string): Promise<void> {
+		async saveBoard(boardId: string, fileName?: string): Promise<void> {
 			try {
 				const boardsStore = useBoardsStore();
 				const columnsStore = useColumnsStore();
@@ -39,13 +39,21 @@ export const useDataStore = defineStore('data', {
 				// Create a JSON blob and trigger a download.
 				const jsonBlob = new Blob([JSON.stringify({ board, columns, cards }, null, '\t')], { type: 'application/json' });
 				const url = URL.createObjectURL(jsonBlob);
+				const sanitizedFileName = fileName?.trim()
+					.replace(/[<>:"/\\|?*\u0000-\u001F]/g, '-')
+					.replace(/\.json$/i, '')
+					.trim();
+				const downloadName = sanitizedFileName
+					? `${sanitizedFileName}.json`
+					: `${getTimestamp().replace(/[:.]/g, '-')}_${boardId}.json`;
 				const a = document.createElement('a');
 				a.href = url;
-				a.download = `${getTimestamp().replace(/[:.]/g, '-')}_${boardId}.json`;
+				a.setAttribute('download', downloadName);
+				a.style.display = 'none';
 				document.body.appendChild(a);
 				a.click();
 				document.body.removeChild(a);
-				URL.revokeObjectURL(url);
+				window.setTimeout(() => URL.revokeObjectURL(url), 0);
 			} catch (error) {
 				console.error(DATA_ERROR.SAVE(boardId));
 				throw error;

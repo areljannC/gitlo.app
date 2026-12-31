@@ -6,9 +6,13 @@ services:
       context: .
       dockerfile: Dockerfile.dev
     ports:
-      - "3000:3000"  # localhost to container port
+      - "3000:3000"       # localhost to container port
     volumes:
-      - ./app:/app   # hot reload with live file sync
+      - ./app:/app        # hot reload with live file sync
+      - /app/node_modules # fix for OSX M1
     environment:
-      - HOST=0.0.0.0 # required so Nuxt.js listens on all interfaces
+      - HOST=0.0.0.0
+      - NUXT_HOST=0.0.0.0
+      - NITRO_HOST=0.0.0.0
+      - NUXT_PORT=3000
     command: pnpm dev

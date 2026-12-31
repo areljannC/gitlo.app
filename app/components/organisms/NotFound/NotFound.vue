@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { useHead, navigateTo } from '#app';
+import { useI18n, useHead, navigateTo } from '#imports';
+import { prefixer } from '~/shared/utils';
 
-useHead({ title: '404 · gitlo.app' });
+const pf = prefixer('components.organisms.NotFound.');
+const { t } = useI18n();
 
-navigateTo('/')
+useHead({ title: t(pf('seo.title')) });
+
+navigateTo('/');
 </script>
 
 <template>

@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, reactive, watch } from 'vue';
+import { useI18n } from '#imports';
+import { prefixer } from '~/shared/utils';
 import { useCardsStore } from '~/stores';
 import { parseTimestamp } from '~/shared/utils';
 
+const pf = prefixer('components.molecules.ExpandedCardModal.');
+const { t } = useI18n();
 const cardsStore = useCardsStore();
 const expandedCardId = computed(() => cardsStore.expandedCardId);
 const expandedCard = computed(() => expandedCardId.value !== null ? cardsStore.getCardById(expandedCardId.value) : null);
@@ -69,30 +73,30 @@ const handleSubmitCardChanges = () => {
 	<UModal :open="expandedCardId !== null" :dismissible="false" :close="false">
 		<template #header>
 			<div class="w-full flex justify-center">
-				<h2 class="font-bold text-xl">{{ isEditing ? 'Editing Card' : 'Card Overview' }}</h2>
+				<h2 class="font-bold text-xl">{{ t(pf(isEditing ? 'title.editing' : 'title.overview')) }}</h2>
 			</div>
 		</template>
 		<template #body>
 			<UForm ref="form" :state="formState" class="w-full h-fit flex flex-col gap-4"
 				@submit="handleSubmitCardChanges">
-				<UFormField name="name" label="Name" size="lg">
-					<UTextarea v-model="formState.name" placeholder="Enter card name..." color="secondary"
+				<UFormField name="name" :label="t(pf('name.label'))" size="lg">
+					<UTextarea v-model="formState.name" :placeholder="t(pf('name.placeholder'))" color="secondary"
 						class="w-full font-bold" size="xl" :variant="isEditing ? 'soft' : 'ghost'" :rows="1"
 						:maxrows="0" autoresize :autoresizeDelay="0" :readonly="!isEditing"
 						@keydown.enter.prevent="handleCardNameInputKeyDown" />
 				</UFormField>
-				<UFormField name="description" label="Description" size="lg">
+				<UFormField name="description" :label="t(pf('description.label'))" size="lg">
 					<UTextarea v-model="formState.description"
-						:placeholder="isEditing ? 'Enter card description...' : 'No description.'" color="secondary"
+						:placeholder="isEditing ? t(pf('description.placeholder.editing')) : t(pf('description.placeholder.empty'))" color="secondary"
 						class="w-full" size="xl" :variant="isEditing ? 'soft' : 'ghost'" :rows="1" :maxrows="0"
 						autoresize :autoresizeDelay="0" :readonly="!isEditing" />
 				</UFormField>
-				<UFormField name="updatedAt" label="Updated at" size="md">
+				<UFormField name="updatedAt" :label="t(pf('timestamps.updatedAt'))" size="md">
 					<UInput :modelValue="`${expandedCard !== null && parseTimestamp(expandedCard?.updatedAt!)}`"
 						type="text" color="secondary" icon="heroicons:clock" class="w-full font-light" size="md"
 						variant="none" :readonly="true" />
 				</UFormField>
-				<UFormField name="createdAt" label="Created at" size="md">
+				<UFormField name="createdAt" :label="t(pf('timestamps.createdAt'))" size="md">
 					<UInput :modelValue="`${expandedCard !== null && parseTimestamp(expandedCard?.createdAt!)}`"
 						type="text" color="secondary" icon="heroicons:clock" class="w-full font-light" size="md"
 						variant="none" :readonly="true" />
@@ -101,7 +105,7 @@ const handleSubmitCardChanges = () => {
 		</template>
 		<template #footer>
 			<div class="w-full flex justify-between items-center gap-2">
-				<ArchiveButton v-if="!expandedCard?.archived && !isEditing" @archive="handleArchiveCard" />
+				<ArchiveButton v-if="!expandedCard?.archived && !isEditing" type="card" :name="expandedCard?.name ?? ''" @archive="handleArchiveCard" />
 				<UnarchiveButton v-else-if="expandedCard?.archived && !isEditing" @unarchive="handleUnarchiveCard" />
 				<div v-if="!expandedCard?.archived" class="flex gap-2 ml-auto">
 					<CancelButton v-if="isEditing" @cancel="handleCancelCardChanges" />
