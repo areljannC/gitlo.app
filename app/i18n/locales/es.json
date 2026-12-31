@@ -21,7 +21,12 @@
 				"UpdateButton": { "label": "Actualizar" },
 				"CreateBoardButton": { "label": "Crear un tablero" },
 				"EditBoardButton": { "label": "Editar tablero" },
-				"ToggleThemeButton": { "label": "Cambiar tema" }
+				"ToggleThemeButton": { "label": "Cambiar tema" },
+				"LoadBoardButton": { "label": "Cargar tablero", "invalidJson": "Archivo JSON no valido" },
+				"SaveBoardButton": { "label": "Guardar tablero" },
+				"ToggleArchivedBoardsButton": { "show": "Mostrar tableros archivados", "hide": "Ocultar tableros archivados" },
+				"ToggleArchivedCardsButton": { "show": "Mostrar tarjetas archivadas", "hide": "Ocultar tarjetas archivadas" },
+				"ToggleArchivedColumnsButton": { "show": "Mostrar columnas archivadas", "hide": "Ocultar columnas archivadas" }
 			},
 			"Column": { "placeholder": "Introduce el nombre de la columna..." },
 			"CreateColumn": { "placeholder": "Introduce el nombre de la nueva columna..." },

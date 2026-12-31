@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useI18n } from '#imports';
+import { prefixer } from '~/shared/utils';
 import { useDataStore } from '~/stores';
 
+const pf = prefixer('components.atoms.Buttons.LoadBoardButton.');
+const { t } = useI18n();
 const dataStore = useDataStore();
 const isLoadingBoard = ref(false);
 const fileInputRef = ref<HTMLInputElement | null>(null);
@@ -25,7 +29,7 @@ const handleSelectDirectory = async (event: Event): Promise<void> => {
 		await dataStore.loadBoard(json);
 	} catch (error) {
 		// TODO: Handle error more gracefully.
-		alert('Invalid JSON file');
+		alert(t(pf('invalidJson')));
 	} finally {
 		isLoadingBoard.value = false;
 	}
@@ -35,7 +39,7 @@ const buttonClass = 'text-lg';
 </script>
 
 <template>
-	<UButton label="Load board" :loading="isLoadingBoard" trailing :color="isLoadingBoard ? 'neutral' : 'primary'"
+	<UButton :label="t(pf('label'))" :loading="isLoadingBoard" trailing :color="isLoadingBoard ? 'neutral' : 'primary'"
 		size="md" :class="[buttonClass]" trailing-icon="heroicons:document-arrow-up-solid" @click="handleLoadBoard"
 		:disabled="isLoadingBoard" />
 	<input ref="fileInputRef" type="file" accept=".json" style="display: none" @change="handleSelectDirectory" />

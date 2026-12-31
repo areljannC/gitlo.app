@@ -7,6 +7,8 @@ import { getTimestamp } from '~/shared/utils';
 import { MOCK_TIMESTAMP, MOCK_BOARD } from '~/constants';
 import LoadBoardButton from './LoadBoardButton.vue';
 
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
+
 vi.mock('~/shared/utils', async () => {
 	const actual = await vi.importActual<typeof import('~/shared/utils')>('~/shared/utils');
 	return {

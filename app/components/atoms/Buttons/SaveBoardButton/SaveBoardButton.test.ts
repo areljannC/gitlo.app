@@ -6,6 +6,7 @@ import { useDataStore } from '~/stores';
 import { MOCK_HASH } from '~/constants';
 import SaveBoardButton from './SaveBoardButton.vue';
 
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
 mockNuxtImport('useColorMode', () => {
 	const colorMode = ref('light');
 	return () => colorMode;
