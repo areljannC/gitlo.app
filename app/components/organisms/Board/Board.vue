@@ -77,7 +77,7 @@ const handleCloseEditBoardModal = () => {
 		<ToggleArchivedColumnsButton />
 		<ToggleArchivedCardsButton />
 		<EditBoardButton @edit="handleOpenEditBoardModal" />
-		<SaveBoardButton :boardId="boardId" />
+		<SaveBoardButton :boardId="boardId" :boardName="board.name" />
 	</ActionMenu>
 
 	<!-- modals -->

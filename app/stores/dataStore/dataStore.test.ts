@@ -73,9 +73,10 @@ describe('Data Store', () => {
 				const removeChildSpy = vi.spyOn(document.body, 'removeChild');
 				const revokeSpy = vi.spyOn(URL, 'revokeObjectURL');
 				const clickMock = vi.fn();
+				let downloadName = '';
 				const anchorMock = {
 					set href(_v: string) {},
-					set download(_v: string) {},
+					set download(_v: string) { downloadName = _v; },
 					click: clickMock
 				} as unknown as HTMLAnchorElement;
 				createElementSpy.mockReturnValue(anchorMock);
@@ -85,8 +86,9 @@ describe('Data Store', () => {
 				const createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:url');
 
 				const dataStore = useDataStore();
-				await dataStore.saveBoard(MOCK_HASH[1]);
+				await dataStore.saveBoard(MOCK_HASH[1], 'Sprint Board.json');
 
+				expect(downloadName).toBe('Sprint Board.json');
 				expect(createObjectURLSpy).toHaveBeenCalled();
 				expect(clickMock).toHaveBeenCalled();
 				expect(appendChildSpy).toHaveBeenCalled();
