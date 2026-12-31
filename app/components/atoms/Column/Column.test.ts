@@ -22,6 +22,7 @@ let pinia: any;
 describe('Column', () => {
 	beforeEach(() => {
 		vi.resetAllMocks();
+		localStorage.clear();
 
 		pinia = createPinia();
 		setActivePinia(pinia);

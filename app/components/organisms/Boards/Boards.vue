@@ -72,6 +72,6 @@ const handleViewBoard = (boardId: string) => {
 	</ActionMenu>
 
 	<!-- modals -->
-	<CreateBoardModal :open="isCreateBoardModalOpen" @close="handleCloseCreateBoardModal"
+	<CreateBoardModal v-if="isCreateBoardModalOpen" :open="isCreateBoardModalOpen" @close="handleCloseCreateBoardModal"
 		@create="handleCreateBoard" />
 </template>

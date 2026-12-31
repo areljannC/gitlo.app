@@ -22,6 +22,7 @@ let pinia: any;
 describe('Card', () => {
 	beforeEach(() => {
 		vi.resetAllMocks();
+		localStorage.clear();
 
 		pinia = createPinia();
 		setActivePinia(pinia);
@@ -183,6 +184,18 @@ describe('Card', () => {
 
 		expect(cardNameInput.element.value).toBe('Updated Card Name');
 		expect(cardsStore.getCardById(MOCK_HASH[4])?.name).toBe('Updated Card Name');
+	});
+
+	it('should expand the card when the expand button is clicked', async () => {
+		const cardsStore = useCardsStore();
+		const expandSpy = vi.spyOn(cardsStore, 'expandCard');
+		const wrapper = await mountSuspended(Card, {
+			global: { plugins: [pinia] },
+			props: { cardId: MOCK_HASH[4] }
+		});
+
+		await wrapper.find('button').trigger('click');
+		expect(expandSpy).toHaveBeenCalledWith(MOCK_HASH[4]);
 	});
 
 	it('should log an error if updating the card name fails', async () => {

@@ -1,12 +1,14 @@
 import { vi, describe, beforeEach, it, expect } from 'vitest';
 import { setActivePinia, createPinia } from 'pinia';
-import { mountSuspended } from '@nuxt/test-utils/runtime';
+import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime';
 import draggable from 'vuedraggable';
 import { Card, CreateCard } from '#components';
 import { generateHash, getTimestamp } from '~/shared/utils';
 import { useSettingsStore, useBoardsStore, useColumnsStore, useCardsStore } from '~/stores';
 import { MOCK_HASH, MOCK_TIMESTAMP, MOCK_BOARD, MOCK_COLUMN, MOCK_CARD } from '~/constants';
 import Cards from './Cards.vue';
+
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
 
 vi.mock('~/shared/utils', async () => {
 	const actual = await vi.importActual<typeof import('~/shared/utils')>('~/shared/utils');
@@ -22,6 +24,7 @@ let pinia: any;
 describe('Cards', () => {
 	beforeEach(() => {
 		vi.resetAllMocks();
+		localStorage.clear();
 
 		pinia = createPinia();
 		setActivePinia(pinia);

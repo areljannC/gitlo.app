@@ -69,7 +69,7 @@ const darkThemeClass = 'dark:bg-gray-600';
 			</UForm>
 
 			<div class="w-fit h-fit flex gap-1 items-center">
-				<UButton icon="heroicons:arrows-pointing-out-20-solid" :aria-label="t(pf('ariaLabel.expand'), { name: card.value?.name })" class="size-5 w-fit h-fit cursor-pointer"
+				<UButton icon="heroicons:arrows-pointing-out-20-solid" :aria-label="t(pf('ariaLabel.expand'), { name: card.name })" class="size-5 w-fit h-fit cursor-pointer"
 					variant="ghost" color="neutral" @click="handleExpandCard" />
 				<UIcon name="heroicons:arrows-up-down-solid"
 					class="size-5 draggable-card md:hidden hover:cursor-grab active:cursor-grabbing" />

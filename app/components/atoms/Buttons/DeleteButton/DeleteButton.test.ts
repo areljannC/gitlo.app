@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { mountSuspended } from '@nuxt/test-utils/runtime';
+import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime';
 import DeleteButton from './DeleteButton.vue';
+
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
 
 describe('DeleteButton', () => {
   it('renders the delete button', async () => {
