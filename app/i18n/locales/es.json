@@ -36,13 +36,13 @@
 		"organisms": {
 			"Home": {
 				"seo": { "title": "gitlo.app" },
-				"title": "Bienvenido a gitlo",
+				"title": "gitlo.app",
 				"buttons": { "viewBoards": "Ver tableros" }
 			},
 			"Boards": {
 				"seo": { "title": "Tableros" },
 				"title": "Tableros",
-				"noBoards": "No tienes tableros",
+				"noBoards": "No tienes tableros.",
 				"buttons": { "createBoard": "Crear un tablero" }
 			},
 			"Board": {
