@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useI18n } from '#imports';
+import { prefixer } from '~/shared/utils';
 import { useSettingsStore } from '~/stores';
 
+const pf = prefixer('components.atoms.Buttons.ToggleArchivedCardsButton.');
+const { t } = useI18n();
 const settingsStore = useSettingsStore();
 const showArchivedCards = computed(() => settingsStore.showArchivedCards);
 const toggleArchivedCards = () => {
@@ -13,7 +17,7 @@ const hoverEffectClass = 'hover:shadow-md hover:-translate-y-0.25 transition-tra
 </script>
 
 <template>
-	<UButton :label="showArchivedCards ? 'Hide archived cards' : 'Show archived cards'" color="secondary" size="md"
+	<UButton :label="showArchivedCards ? t(pf('hide')) : t(pf('show'))" color="secondary" size="md"
 		:class="[buttonClass, hoverEffectClass]"
 		:trailing-icon="showArchivedCards ? 'heroicons:eye-slash' : 'heroicons:eye'" @click="toggleArchivedCards" />
 </template>

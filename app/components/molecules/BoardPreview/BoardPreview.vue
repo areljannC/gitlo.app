@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from '#imports';
+import { prefixer } from '~/shared/utils';
+
+const pf = prefixer('components.molecules.BoardPreview.');
+const { t } = useI18n();
 defineProps({
 	name: {
 		type: String,
@@ -37,7 +42,7 @@ const descriptionClass = 'text-sm md:text-md lg:text-lg break-all';
 			</div>
 		</div>
 		<template #footer>
-			<UButton label="View" color="secondary" variant="ghost" class="w-full flex justify-center"
+			<UButton :label="t(pf('button.view'))" color="secondary" variant="ghost" class="w-full flex justify-center"
 				@click="handleViewBoard" />
 		</template>
 	</UCard>
@@ -46,7 +51,7 @@ const descriptionClass = 'text-sm md:text-md lg:text-lg break-all';
 			<h1 :class="nameClass">{{ name }}</h1>
 		</template>
 		<template #footer>
-			<UButton label="View" color="secondary" variant="ghost" class="w-full flex justify-center"
+			<UButton :label="t(pf('button.view'))" color="secondary" variant="ghost" class="w-full flex justify-center"
 				@click="handleViewBoard" />
 		</template>
 	</UCard>

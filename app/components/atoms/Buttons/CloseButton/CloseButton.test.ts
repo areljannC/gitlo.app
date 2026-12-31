@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { mountSuspended } from '@nuxt/test-utils/runtime';
+import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime';
 import CloseButton from './CloseButton.vue';
+
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
 
 describe('CloseButton', () => {
   it('renders the close button', async () => {

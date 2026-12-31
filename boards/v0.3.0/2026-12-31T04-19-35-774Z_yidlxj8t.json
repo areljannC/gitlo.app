@@ -16,7 +16,7 @@
 		],
 		"archived": false,
 		"createdAt": "2025-09-11T18:22:34.215Z",
-		"updatedAt": "2025-09-11T18:36:07.540Z"
+		"updatedAt": "2026-12-31T04:19:27.423Z"
 	},
 	"columns": [
 		{
@@ -24,15 +24,13 @@
 			"id": "f0ql8txi",
 			"name": "to do",
 			"cardIds": [
-				"9kcdlod9",
-				"okuli30r",
 				"tv1xve6y",
 				"2bylk9nl",
 				"e03ay7fc"
 			],
 			"archived": false,
 			"createdAt": "2025-09-11T18:22:34.215Z",
-			"updatedAt": "2025-09-11T18:36:07.540Z"
+			"updatedAt": "2026-12-31T00:56:35.973Z"
 		},
 		{
 			"boardId": "yidlxj8t",
@@ -41,16 +39,19 @@
 			"cardIds": [],
 			"archived": false,
 			"createdAt": "2025-09-11T18:22:34.215Z",
-			"updatedAt": "2025-09-11T18:22:48.448Z"
+			"updatedAt": "2026-12-31T04:19:27.423Z"
 		},
 		{
 			"boardId": "yidlxj8t",
 			"id": "do3fyp63",
 			"name": "done",
-			"cardIds": [],
+			"cardIds": [
+				"9kcdlod9",
+				"okuli30r"
+			],
 			"archived": false,
 			"createdAt": "2025-09-11T18:22:34.215Z",
-			"updatedAt": "2025-09-11T18:22:50.647Z"
+			"updatedAt": "2026-12-31T04:19:27.423Z"
 		},
 		{
 			"boardId": "yidlxj8t",
@@ -64,22 +65,22 @@
 	],
 	"cards": [
 		{
-			"columnId": "f0ql8txi",
+			"columnId": "do3fyp63",
 			"id": "9kcdlod9",
 			"name": "v0.2.1 - remove hover effect",
 			"description": "Remove hover effect when hovering over `BoardPreview` card.",
 			"archived": false,
 			"createdAt": "2025-09-11T18:23:19.102Z",
-			"updatedAt": "2025-09-11T18:29:21.739Z"
+			"updatedAt": "2025-09-12T20:59:29.035Z"
 		},
 		{
-			"columnId": "f0ql8txi",
+			"columnId": "do3fyp63",
 			"id": "okuli30r",
 			"name": "v0.2.2 - localization",
 			"description": "Setup localization and support the following languages:\n- English\n- French\n- Spanish",
 			"archived": false,
 			"createdAt": "2025-09-11T18:24:03.638Z",
-			"updatedAt": "2025-09-11T18:29:14.367Z"
+			"updatedAt": "2026-12-31T04:19:27.423Z"
 		},
 		{
 			"columnId": "f0ql8txi",

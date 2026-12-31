@@ -10,8 +10,9 @@ import Boards from './Boards.vue';
 const { navigateToSpy } = vi.hoisted(() => ({
   navigateToSpy: vi.fn()
 }));
-mockNuxtImport('navigateTo', () => navigateToSpy);
 
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n); // https://www.answeroverflow.com/m/1309618469200855162
+mockNuxtImport('navigateTo', () => navigateToSpy);
 mockNuxtImport('useColorMode', () => {
 	const colorMode = ref('light');
 	return () => colorMode;

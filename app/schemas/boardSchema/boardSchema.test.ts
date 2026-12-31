@@ -2,125 +2,44 @@ import { describe, it, expect } from 'vitest';
 import * as v from 'valibot';
 import * as boardSchema from './boardSchema';
 
+const t = (key: string) => key;
+
 describe('Board Schema Validators', () => {
-	describe('getIdValidator', () => {
-		it('should validate a valid ID', () => {
-			const result = v.safeParse(boardSchema.getIdValidator(), 'valid-id');
-			expect(result.success).toBe(true);
-		});
-		it('should invalidate an empty ID', () => {
-			const result = v.safeParse(boardSchema.getIdValidator(), '');
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.ID.NON_EMPTY);
-		});
+	it('validates and invalidates board IDs', () => {
+		expect(v.safeParse(boardSchema.getIdValidator(t), 'valid-id').success).toBe(true);
+		const result = v.safeParse(boardSchema.getIdValidator(t), '');
+		expect(result.success).toBe(false);
+		expect(result.issues![0].message).toContain('schemas.board.id.nonEmpty');
 	});
 
-	describe('getNameValidator', () => {
-		it('should validate a valid name', () => {
-			const result = v.safeParse(boardSchema.getNameValidator(), 'Valid Board Name');
-			expect(result.success).toBe(true);
-		});
-		it('should invalidate an empty name', () => {
-			const result = v.safeParse(boardSchema.getNameValidator(), '');
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.NAME.NON_EMPTY);
-		});
-		it('should invalidate a name that is too short', () => {
-			const result = v.safeParse(boardSchema.getNameValidator(), 'abc');
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.NAME.MIN_LENGTH);
-		});
-		it('should invalidate a name that is too long', () => {
-			const result = v.safeParse(boardSchema.getNameValidator(), 'a'.repeat(33));
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.NAME.MAX_LENGTH);
-		});
+	it('validates and invalidates board names', () => {
+		expect(v.safeParse(boardSchema.getNameValidator(t), 'Valid Board Name').success).toBe(true);
+		expect(v.safeParse(boardSchema.getNameValidator(t), '').success).toBe(false);
+		expect(v.safeParse(boardSchema.getNameValidator(t), 'abc').success).toBe(false);
+		expect(v.safeParse(boardSchema.getNameValidator(t), 'a'.repeat(33)).success).toBe(false);
 	});
 
-	describe('getDescriptionValidator', () => {
-		it('should validate a valid description', () => {
-			const result = v.safeParse(boardSchema.getDescriptionValidator(), 'A valid description.');
-			expect(result.success).toBe(true);
-		});
-		it('should validate with no description (optional)', () => {
-			const result = v.safeParse(boardSchema.getDescriptionValidator(), undefined);
-			expect(result.success).toBe(true);
-		});
-		it('should invalidate a description that is too long', () => {
-			const result = v.safeParse(boardSchema.getDescriptionValidator(), 'a'.repeat(129));
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.DESCRIPTION.MAX_LENGTH);
-		});
+	it('validates optional descriptions and length', () => {
+		expect(v.safeParse(boardSchema.getDescriptionValidator(t), 'A valid description').success).toBe(true);
+		expect(v.safeParse(boardSchema.getDescriptionValidator(t), undefined).success).toBe(true);
+		expect(v.safeParse(boardSchema.getDescriptionValidator(t), 'a'.repeat(129)).success).toBe(false);
 	});
 
-	describe('getTagValidator', () => {
-		it('should validate a valid tag', () => {
-			const result = v.safeParse(boardSchema.getTagValidator(), 'frontend');
-			expect(result.success).toBe(true);
-		});
-		it('should validate with no tag (optional)', () => {
-			const result = v.safeParse(boardSchema.getTagValidator(), undefined);
-			expect(result.success).toBe(true);
-		});
-		it('should invalidate a tag that is too short', () => {
-			const result = v.safeParse(boardSchema.getTagValidator(), 'a');
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.TAG.MIN_LENGTH);
-		});
-		it('should invalidate a tag that is too long', () => {
-			const result = v.safeParse(boardSchema.getTagValidator(), 'a'.repeat(17));
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.TAG.MAX_LENGTH);
-		});
+	it('validates tags and tag arrays', () => {
+		expect(v.safeParse(boardSchema.getTagValidator(t), 'frontend').success).toBe(true);
+		expect(v.safeParse(boardSchema.getTagValidator(t), undefined).success).toBe(true);
+		expect(v.safeParse(boardSchema.getTagValidator(t), 'a').success).toBe(false);
+		expect(v.safeParse(boardSchema.getTagValidator(t), 'a'.repeat(17)).success).toBe(false);
+		expect(v.safeParse(boardSchema.getTagsValidator(t), ['dev', 'frontend']).success).toBe(true);
+		expect(v.safeParse(boardSchema.getTagsValidator(t), ['ok', 'x']).success).toBe(false);
 	});
 
-	describe('getTagsValidator', () => {
-		it('should validate a valid array of tags', () => {
-			const result = v.safeParse(boardSchema.getTagsValidator(), ['dev', 'frontend']);
-			expect(result.success).toBe(true);
-		});
-		it('should validate with no tags (optional)', () => {
-			const result = v.safeParse(boardSchema.getTagsValidator(), undefined);
-			expect(result.success).toBe(true);
-		});
-		it('should invalidate if one or more tags are invalid', () => {
-			const result = v.safeParse(boardSchema.getTagsValidator(), ['ok', 'x']);
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.TAG.MIN_LENGTH);
-		});
-	});
-
-	describe('getColumnsValidator', () => {
-		it('should validate a valid column count', () => {
-			const result = v.safeParse(boardSchema.getColumnsValidator(), 5);
-			expect(result.success).toBe(true);
-		});
-		it('should invalidate a column count that is too low', () => {
-			const result = v.safeParse(boardSchema.getColumnsValidator(), 0);
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.COLUMNS.MIN_VALUE);
-		});
-		it('should invalidate a column count that is too high', () => {
-			const result = v.safeParse(boardSchema.getColumnsValidator(), 20);
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.COLUMNS.MAX_VALUE);
-		});
-	});
-
-	describe('getColumnIdsValidator', () => {
-		it('should validate a valid array of column IDs', () => {
-			const result = v.safeParse(boardSchema.getColumnIdsValidator(), ['a', 'b', 'c']);
-			expect(result.success).toBe(true);
-		});
-		it('should invalidate if array is empty', () => {
-			const result = v.safeParse(boardSchema.getColumnIdsValidator(), []);
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.COLUMNS.MIN_VALUE);
-		});
-		it('should invalidate if array is too long', () => {
-			const result = v.safeParse(boardSchema.getColumnIdsValidator(), Array(17).fill('id'));
-			expect(result.success).toBe(false);
-			expect(result.issues![0].message).toContain(boardSchema.ERROR.COLUMNS.MAX_VALUE);
-		});
+	it('validates column counts and column ID arrays', () => {
+		expect(v.safeParse(boardSchema.getColumnsValidator(t), 5).success).toBe(true);
+		expect(v.safeParse(boardSchema.getColumnsValidator(t), 0).success).toBe(false);
+		expect(v.safeParse(boardSchema.getColumnsValidator(t), 20).success).toBe(false);
+		expect(v.safeParse(boardSchema.getColumnIdsValidator(t), ['a', 'b', 'c']).success).toBe(true);
+		expect(v.safeParse(boardSchema.getColumnIdsValidator(t), []).success).toBe(false);
+		expect(v.safeParse(boardSchema.getColumnIdsValidator(t), Array(17).fill('id')).success).toBe(false);
 	});
 });

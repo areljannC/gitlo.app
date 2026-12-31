@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from '#imports';
+import { prefixer } from '~/shared/utils';
+
+const pf = prefixer('components.atoms.Buttons.CancelButton.');
+const { t } = useI18n();
 const emit = defineEmits(['cancel']);
 
 const handleCancel = () => {
@@ -7,5 +12,5 @@ const handleCancel = () => {
 </script>
 
 <template>
-	<UButton label="Cancel" color="error" variant="soft" @click="handleCancel" />
+	<UButton :label="t(pf('label'))" color="error" variant="soft" @click="handleCancel" />
 </template>
