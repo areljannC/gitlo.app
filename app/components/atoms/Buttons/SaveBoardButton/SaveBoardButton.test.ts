@@ -37,7 +37,7 @@ describe('SaveBoardButton', () => {
 		});
 		expect(wrapper.text()).toContain('Save board');
 		expect(wrapper.text()).toContain('Save board as');
-		expect(wrapper.find('.w-full.flex.flex-col').exists()).toBe(true);
+		expect(wrapper.find('.w-fit.flex.flex-col').exists()).toBe(true);
 	});
 
 	it('should call dataStore.saveBoard with boardId when clicked', async () => {

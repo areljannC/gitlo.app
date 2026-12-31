@@ -46,7 +46,7 @@ const buttonClass = 'text-lg';
 </script>
 
 <template>
-	<div class="w-full flex flex-col gap-2 [&>button]:w-full [&>button]:h-14 [&>button]:min-h-14">
+	<div class="w-fit flex flex-col gap-2 [&>button]:w-fit [&>button]:h-14 [&>button]:min-h-14">
 		<UButton :label="t(pf('label'))" :loading="isSavingBoard" trailing :color="isSavingBoard ? 'neutral' : 'primary'"
 			size="md" :class="[buttonClass, 'w-full']" trailing-icon="heroicons:document-arrow-down-solid"
 			@click="handleSaveBoard(props.boardId)" :disabled="isSavingBoard" />
