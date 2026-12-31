@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v0.3.0] - 2026-12-31
+### Added
+- Added a “Save board as...” action beneath the existing Save board button.
+- Added custom board export filenames with automatic `.json` suffixing and filename sanitization.
+- Added localized Save board and Save board as labels in English, French, and Spanish.
+
+### Changed
+- Refined the board action menu with intrinsic, right-aligned control widths and consistent sizing.
+- Optimized action-menu button ordering for theme, archive visibility, board editing, and saving.
+- Updated Save board as to use the same primary button color as Save board.
+- Updated the action menu to support responsive spacing on mobile and desktop.
+
+### Fixed
+- Reset Load board loading state when the native file picker is cancelled.
+- Fixed Firefox blob download handling and custom download filenames.
+- Fixed action-menu button sizing and left/right alignment issues.
+- Fixed action-menu layout on different viewport widths.
+
+### Removed
+- Removed cross-tab synchronization work from the release due to unresolved multi-tab conflict and deletion edge cases.
+
 ## [v0.2.2] - 2026-12-30
 ### Added
 - Added English, Spanish, and French localization for pages, board/card/column workflows, validation messages, and reusable UI controls.
