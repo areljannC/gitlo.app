@@ -50,7 +50,7 @@ const buttonClass = 'text-lg';
 		<UButton :label="t(pf('label'))" :loading="isSavingBoard" trailing :color="isSavingBoard ? 'neutral' : 'primary'"
 			size="md" :class="[buttonClass]" trailing-icon="heroicons:document-arrow-down-solid"
 			@click="handleSaveBoard(props.boardId)" :disabled="isSavingBoard" />
-		<UButton :label="t(pf('saveAsLabel'))" :color="isSavingBoard ? 'neutral' : 'secondary'"
+		<UButton :label="t(pf('saveAsLabel'))" :color="isSavingBoard ? 'neutral' : 'primary'"
 			size="md" :class="[buttonClass]" trailing-icon="heroicons:document-arrow-down-solid"
 			@click="handleSaveBoardAs(props.boardId, props.boardName)" :disabled="isSavingBoard" />
 	</div>

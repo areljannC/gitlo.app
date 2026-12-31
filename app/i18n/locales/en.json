@@ -23,7 +23,7 @@
 				"EditBoardButton": { "label": "Edit board" },
 				"ToggleThemeButton": { "label": "Toggle theme" },
 				"LoadBoardButton": { "label": "Load board", "invalidJson": "Invalid JSON file" },
-				"SaveBoardButton": { "label": "Save board", "saveAsLabel": "Save board as", "saveAsPrompt": "Enter a filename for this board" },
+				"SaveBoardButton": { "label": "Save board", "saveAsLabel": "Save board as...", "saveAsPrompt": "Enter a filename for this board" },
 				"ToggleArchivedBoardsButton": { "show": "Show archived boards", "hide": "Hide archived boards" },
 				"ToggleArchivedCardsButton": { "show": "Show archived cards", "hide": "Hide archived cards" },
 				"ToggleArchivedColumnsButton": { "show": "Show archived columns", "hide": "Hide archived columns" }

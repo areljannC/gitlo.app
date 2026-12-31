@@ -36,7 +36,7 @@ describe('SaveBoardButton', () => {
 			global: { plugins: [pinia] }
 		});
 		expect(wrapper.text()).toContain('Save board');
-		expect(wrapper.text()).toContain('Save board as');
+		expect(wrapper.text()).toContain('Save board as...');
 		expect(wrapper.find('.w-fit.flex.flex-col').exists()).toBe(true);
 	});
 
@@ -69,7 +69,7 @@ describe('SaveBoardButton', () => {
 		promptSpy.mockRestore();
 	});
 
-	it('should not save when Save board as is cancelled', async () => {
+	it('should not save when Save board as... is cancelled', async () => {
 		const wrapper = await mountSuspended(SaveBoardButton, {
 			props: { boardId: BOARD_ID, boardName: 'Sprint Board' },
 			global: { plugins: [pinia] }

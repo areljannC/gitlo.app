@@ -23,7 +23,7 @@
 				"EditBoardButton": { "label": "Editar tablero" },
 				"ToggleThemeButton": { "label": "Cambiar tema" },
 				"LoadBoardButton": { "label": "Cargar tablero", "invalidJson": "Archivo JSON no valido" },
-				"SaveBoardButton": { "label": "Guardar tablero", "saveAsLabel": "Guardar tablero como", "saveAsPrompt": "Introduce un nombre de archivo para este tablero" },
+				"SaveBoardButton": { "label": "Guardar tablero", "saveAsLabel": "Guardar tablero como...", "saveAsPrompt": "Introduce un nombre de archivo para este tablero" },
 				"ToggleArchivedBoardsButton": { "show": "Mostrar tableros archivados", "hide": "Ocultar tableros archivados" },
 				"ToggleArchivedCardsButton": { "show": "Mostrar tarjetas archivadas", "hide": "Ocultar tarjetas archivadas" },
 				"ToggleArchivedColumnsButton": { "show": "Mostrar columnas archivadas", "hide": "Ocultar columnas archivadas" }

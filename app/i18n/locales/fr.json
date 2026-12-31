@@ -23,7 +23,7 @@
 				"EditBoardButton": { "label": "Modifier le tableau" },
 				"ToggleThemeButton": { "label": "Changer de thème" },
 				"LoadBoardButton": { "label": "Charger le tableau", "invalidJson": "Fichier JSON invalide" },
-				"SaveBoardButton": { "label": "Enregistrer le tableau", "saveAsLabel": "Enregistrer le tableau sous", "saveAsPrompt": "Saisissez un nom de fichier pour ce tableau" },
+				"SaveBoardButton": { "label": "Enregistrer le tableau", "saveAsLabel": "Enregistrer le tableau sous...", "saveAsPrompt": "Saisissez un nom de fichier pour ce tableau" },
 				"ToggleArchivedBoardsButton": { "show": "Afficher les tableaux archivés", "hide": "Masquer les tableaux archivés" },
 				"ToggleArchivedCardsButton": { "show": "Afficher les cartes archivées", "hide": "Masquer les cartes archivées" },
 				"ToggleArchivedColumnsButton": { "show": "Afficher les colonnes archivées", "hide": "Masquer les colonnes archivées" }
