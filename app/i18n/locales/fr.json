@@ -49,6 +49,13 @@
 				"name": { "label": "Nom", "description": "Un titre court et clair pour ce tableau.", "placeholder": "ex. Sprint 3 - Taches frontend" },
 				"description": { "label": "Description", "description": "Contexte facultatif sur l'objectif de ce tableau.", "placeholder": "ex. Contexte facultatif sur l'utilisation de ce tableau." },
 				"tags": { "label": "Étiquettes", "description": "Ajoutez des étiquettes pour organiser et filtrer votre tableau.", "placeholder": "ex. frontend, urgent, personnel" }
+			},
+			"BoardPreview": { "button": { "view": "Voir" } },
+			"ExpandedCardModal": {
+				"title": { "editing": "Modifier la carte", "overview": "Aperçu de la carte" },
+				"name": { "label": "Nom", "placeholder": "Saisissez le nom de la carte..." },
+				"description": { "label": "Description", "placeholder": { "editing": "Saisissez la description de la carte...", "empty": "Aucune description." } },
+				"timestamps": { "updatedAt": "Mise a jour", "createdAt": "Creation" }
 			}
 		}
 	},

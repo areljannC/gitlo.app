@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from '#imports';
+import { prefixer } from '~/shared/utils';
+
+const pf = prefixer('components.atoms.Buttons.UpdateButton.');
+const { t } = useI18n();
 const emit = defineEmits(['update']);
 
 const handleUpdate = () => {
@@ -7,5 +12,5 @@ const handleUpdate = () => {
 </script>
 
 <template>
-	<UButton label="Update" color="primary" @click="handleUpdate" />
+	<UButton :label="t(pf('label'))" color="primary" @click="handleUpdate" />
 </template>

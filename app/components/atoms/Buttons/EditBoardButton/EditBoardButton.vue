@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from '#imports';
+import { prefixer } from '~/shared/utils';
+
+const pf = prefixer('components.atoms.Buttons.EditBoardButton.');
+const { t } = useI18n();
 const emit = defineEmits(['edit']);
 
 const handleEdit = () => {
@@ -10,6 +15,6 @@ const hoverEffectClass = 'hover:shadow-md hover:-translate-y-0.25 transition-tra
 </script>
 
 <template>
-	<UButton label="Edit board" color="secondary" size="md" :class="[buttonClass, hoverEffectClass]"
+	<UButton :label="t(pf('label'))" color="secondary" size="md" :class="[buttonClass, hoverEffectClass]"
 		trailing-icon="heroicons:pencil-solid" @click="handleEdit" />
 </template>

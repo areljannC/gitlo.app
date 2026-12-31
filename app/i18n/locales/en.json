@@ -12,7 +12,16 @@
 						"column": "@:components.atoms.Buttons.ArchiveButton.label column {name}",
 						"card": "@:components.atoms.Buttons.ArchiveButton.label card {name}"
 					}
-				}
+				},
+				"CancelButton": { "label": "Cancel" },
+				"CloseButton": { "label": "Close" },
+				"EditButton": { "label": "Edit" },
+				"DeleteButton": { "label": "Delete" },
+				"UnarchiveButton": { "label": "Unarchive" },
+				"UpdateButton": { "label": "Update" },
+				"CreateBoardButton": { "label": "Create a board" },
+				"EditBoardButton": { "label": "Edit board" },
+				"ToggleThemeButton": { "label": "Toggle theme" }
 			},
 			"Column": { "placeholder": "Enter column name..." },
 			"CreateColumn": { "placeholder": "Enter new column name..." },
@@ -53,6 +62,13 @@
 				"name": { "label": "Name", "description": "A short, clear title for this board.", "placeholder": "e.g. Sprint 3 - Frontend Tasks" },
 				"description": { "label": "Description", "description": "Optional context about this board's purpose.", "placeholder": "e.g. Optional context about what this board is for." },
 				"tags": { "label": "Tags", "description": "Add tags to help organize and filter your board.", "placeholder": "e.g. frontend, urgent, personal" }
+			},
+			"BoardPreview": { "button": { "view": "View" } },
+			"ExpandedCardModal": {
+				"title": { "editing": "Editing Card", "overview": "Card Overview" },
+				"name": { "label": "Name", "placeholder": "Enter card name..." },
+				"description": { "label": "Description", "placeholder": { "editing": "Enter card description...", "empty": "No description." } },
+				"timestamps": { "updatedAt": "Updated at", "createdAt": "Created at" }
 			}
 		}
 	},

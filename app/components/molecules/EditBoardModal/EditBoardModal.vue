@@ -157,7 +157,7 @@ const handleSubmitBoardChanges = (event: FormSubmitEvent<v.InferOutput<typeof fo
 		</template>
 		<template #footer>
 			<div class="w-full flex justify-between items-center gap-2">
-				<ArchiveButton v-if="!board?.archived && !isEditing" type="board" :name="board.name" @archive="handleArchiveBoard" />
+				<ArchiveButton v-if="!board?.archived && !isEditing" type="board" :name="board?.name ?? ''" @archive="handleArchiveBoard" />
 				<UnarchiveButton v-else-if="board?.archived && !isEditing" @unarchive="handleUnarchiveBoard" />
 				<div v-if="!board?.archived" class="flex gap-2 ml-auto">
 					<CancelButton v-if="isEditing" @cancel="handleCancelBoardChanges" />

@@ -12,7 +12,16 @@
 						"column": "@:components.atoms.Buttons.ArchiveButton.label columna {name}",
 						"card": "@:components.atoms.Buttons.ArchiveButton.label tarjeta {name}"
 					}
-				}
+				},
+				"CancelButton": { "label": "Cancelar" },
+				"CloseButton": { "label": "Cerrar" },
+				"EditButton": { "label": "Editar" },
+				"DeleteButton": { "label": "Eliminar" },
+				"UnarchiveButton": { "label": "Desarchivar" },
+				"UpdateButton": { "label": "Actualizar" },
+				"CreateBoardButton": { "label": "Crear un tablero" },
+				"EditBoardButton": { "label": "Editar tablero" },
+				"ToggleThemeButton": { "label": "Cambiar tema" }
 			},
 			"Column": { "placeholder": "Introduce el nombre de la columna..." },
 			"CreateColumn": { "placeholder": "Introduce el nombre de la nueva columna..." },
@@ -53,6 +62,13 @@
 				"name": { "label": "Nombre", "description": "Un titulo breve y claro para este tablero.", "placeholder": "ej. Sprint 3 - Tareas de frontend" },
 				"description": { "label": "Descripcion", "description": "Contexto opcional sobre el proposito de este tablero.", "placeholder": "ej. Contexto opcional sobre para que sirve este tablero." },
 				"tags": { "label": "Etiquetas", "description": "Añade etiquetas para organizar y filtrar tu tablero.", "placeholder": "ej. frontend, urgente, personal" }
+			},
+			"BoardPreview": { "button": { "view": "Ver" } },
+			"ExpandedCardModal": {
+				"title": { "editing": "Editar tarjeta", "overview": "Resumen de la tarjeta" },
+				"name": { "label": "Nombre", "placeholder": "Introduce el nombre de la tarjeta..." },
+				"description": { "label": "Descripcion", "placeholder": { "editing": "Introduce la descripcion de la tarjeta...", "empty": "Sin descripcion." } },
+				"timestamps": { "updatedAt": "Actualizada", "createdAt": "Creada" }
 			}
 		}
 	},
