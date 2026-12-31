@@ -8,7 +8,9 @@ const { t } = useI18n();
 const colorMode = useColorMode();
 const icon = computed(() => colorMode.value === 'light' ? 'heroicons:moon-solid' : 'heroicons:sun-solid');
 const toggleTheme = () => {
-	colorMode.value = colorMode.value === 'light' ? 'dark' : 'light';
+	const nextTheme = colorMode.preference === 'dark' ? 'light' : 'dark';
+	colorMode.preference = nextTheme;
+	colorMode.value = nextTheme;
 }
 
 const buttonClass = 'text-lg';

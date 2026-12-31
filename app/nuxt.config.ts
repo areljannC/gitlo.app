@@ -9,6 +9,13 @@ export default defineNuxtConfig({
 	vite: { plugins: [tailwindcss()] },
 	components: [{ path: '~/components', pathPrefix: false }],
 	modules: ['@pinia/nuxt', 'pinia-plugin-persistedstate/nuxt', '@vueuse/nuxt', '@nuxt/ui', '@nuxt/icon', '@nuxtjs/i18n', '@nuxt/test-utils/module'],
+	colorMode: {
+		preference: 'system',
+		fallback: 'light',
+		storageKey: 'nuxt-color-mode',
+		classSuffix: '',
+		classPrefix: ''
+	},
 	i18n: {
 		defaultLocale: 'en',
 		strategy: 'no_prefix',

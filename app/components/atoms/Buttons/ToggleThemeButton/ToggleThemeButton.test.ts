@@ -3,8 +3,10 @@ import { mountSuspended, mockNuxtImport } from '@nuxt/test-utils/runtime';
 import { useColorMode } from '#imports';
 import ToggleThemeButton from './ToggleThemeButton.vue';
 
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n);
+
 mockNuxtImport('useColorMode', () => {
-	const colorMode = ref('light');
+	const colorMode = reactive({ preference: 'light', value: 'light' });
 	return () => colorMode
 });
 
@@ -20,6 +22,7 @@ describe('ToggleThemeButton', () => {
 		const colorMode = useColorMode();
 		
 		await button.trigger('click');
+		expect(colorMode.preference).toBe('dark');
 		expect(colorMode.value).toBe('dark');
 		await button.trigger('click');
 		expect(colorMode.value).toBe('light');
