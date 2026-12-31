@@ -6,8 +6,10 @@ const { navigateToSpy } = vi.hoisted(() => ({
 	navigateToSpy: vi.fn()
 }));
 
-describe('HomePage', () => {
-	it('calls `navigateTo` when clicking `View Boards` button', async () => {
+mockNuxtImport('useI18n', () => () => useNuxtApp().$i18n); // https://www.answeroverflow.com/m/1309618469200855162
+
+describe('NotFound', () => {
+	it('should go to `/` page on mount', async () => {
 		mockNuxtImport('navigateTo', () => navigateToSpy);
 		await mountSuspended(NotFoundPage);
 		expect(navigateToSpy).toBeCalledWith('/');

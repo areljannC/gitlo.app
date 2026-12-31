@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useHead, navigateTo } from '#app';
+import { useI18n, useHead, navigateTo } from '#imports';
+import { prefixer } from '~/shared/utils';
 import { useSettingsStore, useBoardsStore } from '~/stores';
 import type { Board } from '~/types';
+
+const pf = prefixer('components.organisms.Boards.');
+const { t } = useI18n();
 
 const settingsStore = useSettingsStore();
 const boardsStore = useBoardsStore();
@@ -14,7 +18,7 @@ const visibleBoardIds = computed(() => settingsStore.showArchivedBoards
 	: boardIds.value
 );
 
-useHead({ title: 'Boards · gitlo.app' });
+useHead({ title: t(pf('seo.title')) });
 
 const isCreateBoardModalOpen = ref(false);
 
@@ -44,14 +48,15 @@ const handleViewBoard = (boardId: string) => {
 	<!-- no boards -->
 	<UContainer v-if="visibleBoardIds.length === 0"
 		class="w-screen h-screen flex flex-col justify-center items-center text-center gap-4 p-4">
-		<h1 class="font-bold text-3xl">Boards</h1>
-		<p class="text-lg">You have <span class="font-bold">no boards</span>.</p>
-		<UButton label="Create a board" color="secondary" class="text-lg" @click="handleOpenCreateBoardModal" />
+		<h1 class="font-bold text-3xl">{{ t(pf('title')) }}</h1>
+		<p class="text-lg">{{ t(pf('noBoards')) }}</p>
+		<UButton :label="t(pf('buttons.createBoard'))" color="secondary" class="text-lg"
+			@click="handleOpenCreateBoardModal" />
 	</UContainer>
 
 	<!-- boards -->
 	<UContainer v-else class="w-screen flex flex-col items-center gap-4 p-4">
-		<h1 class="font-bold text-3xl">Boards</h1>
+		<h1 class="font-bold text-3xl">{{ t(pf('title')) }}</h1>
 		<div class="w-full flex flex-wrap gap-4 justify-start">
 			<BoardPreview v-for="boardId of visibleBoardIds" :key="boardId" :name="boardMap[boardId].name"
 				:description="boardMap[boardId].description" :tags="boardMap[boardId].tags"
@@ -67,6 +72,6 @@ const handleViewBoard = (boardId: string) => {
 	</ActionMenu>
 
 	<!-- modals -->
-	<CreateBoardModal v-model:open="isCreateBoardModalOpen" @close="handleCloseCreateBoardModal"
+	<CreateBoardModal :open="isCreateBoardModalOpen" @close="handleCloseCreateBoardModal"
 		@create="handleCreateBoard" />
 </template>
