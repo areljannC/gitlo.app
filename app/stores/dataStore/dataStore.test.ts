@@ -75,8 +75,11 @@ describe('Data Store', () => {
 				const clickMock = vi.fn();
 				let downloadName = '';
 				const anchorMock = {
-					set href(_v: string) {},
-					set download(_v: string) { downloadName = _v; },
+					href: '',
+					style: { display: '' },
+					setAttribute: vi.fn((name: string, value: string) => {
+						if (name === 'download') downloadName = value;
+					}),
 					click: clickMock
 				} as unknown as HTMLAnchorElement;
 				createElementSpy.mockReturnValue(anchorMock);
@@ -93,6 +96,7 @@ describe('Data Store', () => {
 				expect(clickMock).toHaveBeenCalled();
 				expect(appendChildSpy).toHaveBeenCalled();
 				expect(removeChildSpy).toHaveBeenCalled();
+				await new Promise(resolve => setTimeout(resolve, 0));
 				expect(revokeSpy).toHaveBeenCalled();
 			});
 

@@ -48,11 +48,12 @@ export const useDataStore = defineStore('data', {
 					: `${getTimestamp().replace(/[:.]/g, '-')}_${boardId}.json`;
 				const a = document.createElement('a');
 				a.href = url;
-				a.download = downloadName;
+				a.setAttribute('download', downloadName);
+				a.style.display = 'none';
 				document.body.appendChild(a);
 				a.click();
 				document.body.removeChild(a);
-				URL.revokeObjectURL(url);
+				window.setTimeout(() => URL.revokeObjectURL(url), 0);
 			} catch (error) {
 				console.error(DATA_ERROR.SAVE(boardId));
 				throw error;
