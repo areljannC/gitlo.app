@@ -6,4 +6,3 @@ export * from './parsify';
 export * from './sleep';
 export * from './prefixer';
 export * from './suffixer';
-export * from './applyCrossTabStorageEvent/applyCrossTabStorageEvent';
